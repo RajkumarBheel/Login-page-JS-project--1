@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+.flex {
+    display: flex;
+    justify-content: first baseline;
+    align-items: center;
+    flex-direction: column;
+
+}
+
+.form {
+    display: block;
+    height: 20rem;
+    width: 18rem;
+    border: 2px solid gray;
+    border-radius: 10px;
+    margin: 5rem auto;
+    box-sizing: border-box;
+}
+
+input {
+    height: 1.8rem;
+    width: 15rem;
+    border: 2px solid gray;
+    border-radius: 5px;
+    outline: none;
+    box-sizing: border-box;
+    padding-left: 10px;
+}
+
+.data-field {
+    gap: 10px;
+}
+
+.text {
+    margin: 1rem 0 2rem 0;
+}
+
+.submit_btn {
+    height: 2.2rem;
+    width: 15rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #023533;
+    color: white;
+    margin-top: 1rem;
+    font-weight: 700;
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.submit_btn:hover {
+    background-color: black;
+}
+
+.check_info {
+    display: none;
+    position: absolute;
+    top: 8rem;
+    left: 26.5rem;
+    backdrop-filter: blur(10px);
+    height: 17rem;
+    width: 20rem;
+    text-wrap: wrap;
+    border: 2px solid gray;
+    border-radius: 10px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.text_content {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    /* word-break: break-all; */
+    width: 15rem;
+}
+
+#check_text {
+    margin: 1rem 0 1.5rem 0;
+}
+
+.dataset {
+    gap: 5px;
+    align-items: baseline;
+}
+
+.action_btns {
+    width: 15rem;
+    justify-content: space-between;
+    flex-direction: row;
+    margin-top: 2rem;
+}
+
+.edit_info {
+    height: 2.2rem;
+    width: 6rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #023533;
+    color: white;
+    font-weight: 700;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.actionBtn {
+    height: 1.8rem;
+    width: 8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #023533;
+    color: white;
+    font-weight: 700;
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+
+.actionBtn:hover {
+    background-color: black;
+}
+
+.edit_info {
+    width: 5rem;
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>get-data form</title>
+    <!-- <script src="script.js"></script> -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <form class="form flex">
+        <div class="text flex">
+            <h2>Login as employ</h2>
+        </div>
+        <div class="data-field flex">
+            <input type="text" class="user_name" placeholder="user name" onkeydown="check_name()">
+            <input type="number" class="user_age" maxlength="2" placeholder="user age" onkeydown="check_number()">
+            <input type="email" class="user_Gmail" placeholder="Gmail id" onkeydown="check_mail()">
+            <input type="text" class="user_desig" placeholder="designation" onkeydown="check_des()">
+            <button type="button" class="submit_btn">Submit</button>
+        </div>
+    </form><br>
+
+    <p class="login_List"></p>
+
+    <div class="login_data"></div>
+
+    <div class="check_info flex">
+        <h3 id="check_text">Check Before Submit</h3>
+        <div class="dataset flex">
+            <p class="text_content show_name">Name: Rajkumar</p>
+            <p class="text_content show_Gmail">Gmail: rajkumarbheel2675@gmail.com</p>
+            <p class="text_content show_age">Age: age</p>
+            <p class="text_content show_desig">Desig: designation</p>
+        </div>
+        <div class="action_btns flex">
+            <button class="edit_info actionBtn">Edit</button>
+            <button class="org_submit actionBtn">Submit</button>
+        </div>
+
+    </div>
+
+    <!-- javascript code  -->
+    <script>
+
+
+        let userId = 1;
+        let submit_btn = document.querySelector('.submit_btn');
+        let form = document.querySelector('.form');
+        let check_info = document.querySelector('.check_info');
+        let edit_btn = document.querySelector('.edit_info');
+        let org_submit = document.querySelector('.org_submit');
+        // data
+
+        // function block 
+        // function check_name() {
+        // if(/\d/.test(uName)){
+        // alert('No data');
+
+        // }
+        // }
+        // function check_number() {
+
+        // }
+        // function check_mail() {
+
+        // }
+        // function check_des() {
+
+        // }
+
+        // paragraph items
+
+        let item1 = document.querySelector('.show_name');
+        let item2 = document.querySelector('.show_Gmail');
+        let item3 = document.querySelector('.show_age');
+        let item4 = document.querySelector('.show_desig');
+
+        let log_List = [];
+
+        // phase -1 clicking on the submit button 
+        //clicking on submit button temporary...
+
+// let xx = 'Rajkumarbheel@gmail.com';
+// console.log(xx.includes("@Gmail.com"))
+
+        const userData = {}
+        submit_btn.addEventListener('click', () => {
+
+            //  storing user data;
+            userData.userId++,
+                userData.user_name = document.querySelector('.user_name').value,
+                userData.user_gmail = document.querySelector('.user_Gmail').value,
+                userData.user_age = parseInt(document.querySelector('.user_age').value),
+                userData.user_desig = document.querySelector('.user_desig').value,
+                userData.user_login_date = new Date().toLocaleDateString()
+
+            let uName = document.querySelector('.user_name').value
+            let uGmail = document.querySelector('.user_Gmail').value
+            let uAge = parseInt(document.querySelector('.user_age').value)
+            let uDesig = document.querySelector('.user_desig').value
+
+            if(uName === '' || uGmail === '' || uAge < 20 || uAge > 70 || uDesig === '' || !uGmail.includes('@gmail.com')){
+                alert('invaild data check it...');
+                
+            }else{
+                 //show name
+                item1.innerText = `Name: ${userData.user_name}`;
+
+                //show Gmail address
+                item2.innerText = `Gamil: ${userData.user_gmail}`;
+
+                //show age
+                item3.innerText = `Age: ${userData.user_age}`;
+
+                //show designation
+                item4.innerText = `Designation: ${userData.user_desig}`;
+
+                check_info.style.display = 'flex';
+                form.style.display = 'none';
+                
+            }
+        });
+
+        // phase -2 clicking on edit info button
+        edit_btn.addEventListener('click', () => {
+            // visiablity
+            check_info.style.display = 'none';
+            form.style.display = 'flex';
+
+            // main opration
+            document.querySelector('.user_name').value = userData.user_name;
+            document.querySelector('.user_Gmail').value = userData.user_gmail;
+            document.querySelector('.user_age').value = userData.user_age;
+            document.querySelector('.user_desig').value = userData.user_desig;
+
+        });
+
+        //phase -3 clicking on original submit
+        org_submit.addEventListener('click', () => {
+            // visiablity
+            check_info.style.display = 'none';
+            // form.style.display = 'flex';
+
+            log_List.push(userData)
+            console.log(log_List);
+            setTimeout(()=>{
+                alert("Congrats you're logedIn");
+            },0)
+        });
+
+    </script>
+
+</body>
+
+</html>
